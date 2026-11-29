@@ -24,6 +24,20 @@ The demo below runs on a corpus of 260 Wikipedia articles about search, the web 
 
 ![Spell-corrected results for "serch engin"](docs/screenshots/05-spellcheck.png)
 
+### More examples
+
+"internet" with Lucene puts the article of that name first, then pages that are closest to the term, such as *Internet Archive* and *Heritrix*.
+
+![Lucene results for "internet"](docs/screenshots/06-internet-lucene.png)
+
+The same query with PageRank leads with *Search engine*, *Artificial intelligence* and *Web browser*, the pages the rest of the corpus links to most.
+
+![PageRank results for "internet"](docs/screenshots/07-internet-pagerank.png)
+
+A typo such as "hyprlink" is corrected to "hyperlink", and the original spelling stays one click away.
+
+![Spell-corrected results for "hyprlink"](docs/screenshots/09-hyperlink-spell.png)
+
 ## How it works
 
 | Part | Stack | Job |
