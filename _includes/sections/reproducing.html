@@ -6,7 +6,7 @@ cd web-indexer/demo
 ./demo.sh setup   # crawl, run the pipeline, index
 ./demo.sh start   # http://127.0.0.1:8765
 ./demo.sh stop</code></pre>
-  <p><code>setup</code> runs the original <code>link-extractor</code>, <code>page-rank</code> and <code>website</code> code on a patched copy under <code>demo/.work</code>, so the checked-in 2018 source stays untouched. Table IV lists what differs from the 2018 setup.</p>
+  <p><code>setup</code> runs the original <code>link-extractor</code>, <code>page-rank</code> and <code>website</code> code on a patched copy under <code>demo/.work</code>, so the checked-in backend code stays as written. The page under <code>website</code> has a restyled front end (a results-page layout, with the ranking toggle as tabs), and its search logic is unchanged. Table IV lists what differs from the 2018 setup.</p>
 
   <div class="tbl wide" id="tab4">
     <p class="cap">Table IV</p>

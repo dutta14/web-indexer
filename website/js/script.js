@@ -99,6 +99,19 @@ searchApp.controller('srchController', function srchController($http, $scope) {
         return item.desc != null ? item.desc : "N/A";
     }
     
+    $scope.switchalgo = function () {
+        if ($scope.data) {
+            $scope.search($scope.forcesearch, false);
+        }
+    }
+    
+    $scope.getcrumb = function (url) {
+        var a = document.createElement('a');
+        a.href = url;
+        var parts = a.pathname.split('/').filter(Boolean).map(function (p) { try { return decodeURIComponent(p); } catch (e) { return p; } });
+        return [a.hostname].concat(parts).join(' \u203a ');
+    }
+    
     $scope.changeterm = function() {
          $("#showingresultsfor").hide();
          $('#searchbox').val($scope.suggested);
