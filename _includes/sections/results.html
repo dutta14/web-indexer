@@ -1,0 +1,38 @@
+<section id="results">
+  <h2>VI. Results</h2>
+  <p>The evaluation is qualitative. There are no relevance judgments for the corpus, so I did not measure precision or recall. The figures are screenshots of the running site.</p>
+
+  <h3>A. Demo Corpus</h3>
+  <p>The demo corpus is 260 Wikipedia articles about search, the web and computing, crawled at setup time. The link extractor found 1,700 edges between them. Eight pages have no in-corpus links and so are missing from the graph, which leaves 252 nodes.</p>
+
+  <h3>B. Same Query, Two Rankings</h3>
+  <p>Fig. 4 shows &ldquo;internet&rdquo; in each mode. Lucene puts the <i>Internet</i> article first, followed by <i>Internet Archive</i>, <i>Heritrix</i> and <i>Web archiving</i>. PageRank returns the same 139 matches ordered by link authority, starting with <i>Search engine</i>. Fig. 5 shows the same comparison for &ldquo;search engine&rdquo;.</p>
+  <figure class="wide" id="fig4">
+    <div class="pair">
+      <figure><img loading="lazy" src="docs/screenshots/06-internet-lucene.png" alt="Search results for 'internet' using Lucene ranking: Internet, Internet Archive, Heritrix, Web archiving"><figcaption>(a) Lucene</figcaption></figure>
+      <figure><img loading="lazy" src="docs/screenshots/07-internet-pagerank.png" alt="Search results for 'internet' using PageRank: Search engine, Artificial intelligence, Web browser, World Wide Web"><figcaption>(b) PageRank</figcaption></figure>
+    </div>
+    <figcaption>Fig. 4. Results for &ldquo;internet&rdquo; with (a) Lucene ranking and (b) PageRank.</figcaption>
+  </figure>
+  <figure class="wide" id="fig5">
+    <div class="pair">
+      <figure><img loading="lazy" src="docs/screenshots/03-lucene.png" alt="Lucene results for 'search engine'"><figcaption>(a) Lucene</figcaption></figure>
+      <figure><img loading="lazy" src="docs/screenshots/04-pagerank.png" alt="PageRank results for 'search engine'"><figcaption>(b) PageRank</figcaption></figure>
+    </div>
+    <figcaption>Fig. 5. Results for &ldquo;search engine&rdquo; with (a) Lucene ranking and (b) PageRank.</figcaption>
+  </figure>
+
+  <h3>C. Spell Correction and Autocomplete</h3>
+  <p>In Fig. 6(a), &ldquo;serch engin&rdquo; is searched as &ldquo;search engine&rdquo;, with the original one click away. In Fig. 6(b), &ldquo;hyprlink&rdquo; is corrected to &ldquo;hyperlink&rdquo;. Fig. 7 shows the suggestions for the prefix &ldquo;page&rdquo;.</p>
+  <figure class="wide" id="fig6">
+    <div class="pair">
+      <figure><img loading="lazy" src="docs/screenshots/05-spellcheck.png" alt="'serch engin' corrected to 'search engine' with a link to search only for the original"><figcaption>(a) &ldquo;serch engin&rdquo;</figcaption></figure>
+      <figure><img loading="lazy" src="docs/screenshots/09-hyperlink-spell.png" alt="'hyprlink' corrected to 'hyperlink'"><figcaption>(b) &ldquo;hyprlink&rdquo;</figcaption></figure>
+    </div>
+    <figcaption>Fig. 6. Spell correction on (a) a two-word query and (b) a single misspelled word.</figcaption>
+  </figure>
+  <figure id="fig7">
+    <img loading="lazy" src="docs/screenshots/02-autocomplete.png" alt="Autocomplete suggestions for 'page': PageRank, Larry Page, Web page">
+    <figcaption>Fig. 7. Autocomplete suggestions for &ldquo;page&rdquo;: PageRank, Larry Page and Web page.</figcaption>
+  </figure>
+</section>

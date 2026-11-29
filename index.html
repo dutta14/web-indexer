@@ -1,0 +1,43 @@
+---
+layout: ieee
+title: "web-indexer: A Small Search Engine Combining Lucene Text Ranking and PageRank"
+description: "A CSCI 572 project report: link extraction, PageRank, Tika text parsing and a Solr-backed search site with spell correction and autocomplete."
+og_description: "Link graph, PageRank, full-text index, spell correction and a search interface. A USC CSCI 572 project report."
+og_image: /docs/screenshots/04-pagerank.png
+authors:
+  - Anindya Dutta
+affiliations:
+  - "CSCI 572, Information Retrieval and Web Search Engines"
+  - "University of Southern California, Spring 2018"
+source_url: https://github.com/dutta14/web-indexer
+source_label: github.com/dutta14/web-indexer
+abstract: >-
+  This report describes web-indexer, a small search engine I built for CSCI 572.
+  A Java program extracts a link graph from a corpus of crawled HTML pages, a Python
+  script computes PageRank over that graph, and Apache Solr indexes the page text.
+  A PHP site on top of Solr offers two orderings of the same matches, Lucene text
+  relevance and PageRank link authority, together with spell correction, autocomplete
+  and snippets. I describe the architecture, the path of a query through it, and the
+  two ranking algorithms, and I show its output on a demo corpus of 260 Wikipedia
+  articles, because the original course corpus is not in the repository. Ordering
+  matches by PageRank alone can put a general page above a relevant one, which points
+  to blending the two scores as the next step.
+keywords:
+  - information retrieval
+  - web search
+  - PageRank
+  - Apache Solr
+  - Lucene
+  - BM25
+  - spell correction
+---
+{% include sections/introduction.html %}
+{% include sections/architecture.html %}
+{% include sections/components.html %}
+{% include sections/query.html %}
+{% include sections/algorithms.html %}
+{% include sections/results.html %}
+{% include sections/limitations.html %}
+{% include sections/reproducing.html %}
+{% include sections/acknowledgment.html %}
+{% include sections/references.html %}

@@ -1,0 +1,30 @@
+<section id="components">
+  <h2>III. Components</h2>
+  <p>The system has four components, each with one input and one output (Table I). The sections below describe each in turn.</p>
+
+  <div class="tbl wide" id="tab1">
+    <p class="cap">Table I</p>
+    <p class="cap t">Components, inputs and outputs</p>
+    <table>
+      <thead><tr><th>Component</th><th>Implementation</th><th>Input</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td><code>link-extractor</code></td><td>Java, jsoup</td><td>Crawled HTML, CSV of file name to URL</td><td><code>edgeList.txt</code>, one <code>source target</code> pair per line</td></tr>
+        <tr><td><code>page-rank</code></td><td>Python, NetworkX</td><td><code>edgeList.txt</code></td><td><code>external_pageRankFile.txt</code>, one <code>file=score</code> per line</td></tr>
+        <tr><td><code>tika-parser</code></td><td>Java, Apache Tika</td><td>Crawled HTML</td><td><code>big.txt</code>, one document per line</td></tr>
+        <tr><td><code>website</code></td><td>PHP, AngularJS, Solr</td><td>A query, the Solr core, <code>big.txt</code>, the page files</td><td>Ten ranked results as JSON</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>A. Link Extractor</h3>
+  <p>jsoup parses each HTML file and turns every <code>a[href]</code> into an absolute URL, using the page's own URL as the base. If the target is another page in the corpus, the pair becomes an edge. Links to anywhere else are dropped, and the edges go into a set, so a page that links to the same target five times still counts once.</p>
+
+  <h3>B. PageRank Computation</h3>
+  <p>NetworkX [6] reads the edge list as a directed graph and runs <code>pagerank(max_iter=30)</code> with the default damping factor of 0.85. The output file's name and format are what Solr's <code>ExternalFileField</code> expects: <code>key=value</code> lines, so scores can be updated without re-indexing the documents. The algorithm is described in Section V-B.</p>
+
+  <h3>C. Text Extraction</h3>
+  <p>Tika's <code>HtmlParser</code> and a <code>BodyContentHandler</code> [8] strip the markup and return the visible text. The parser then collapses newlines, tabs and runs of spaces into single spaces and writes each document as one line. The spell corrector counts the words in this file. One oddity: the checked-in parser points at a folder named <code>FOX</code>, while the rest of the project used the NBC crawl, so the dictionary and the index would have come from different news sites.</p>
+
+  <h3>D. Web Application</h3>
+  <p><code>search.php</code> corrects the query, asks Solr for the top ten matches in the selected mode, builds a snippet for each one and returns JSON. <code>suggest.php</code> handles autocomplete and <code>SpellCorrector.php</code> does the &ldquo;did you mean&rdquo; part. An AngularJS controller in <code>js/script.js</code> ties the search box, the mode toggle and the results together.</p>
+</section>

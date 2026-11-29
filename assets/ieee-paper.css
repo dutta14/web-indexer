@@ -1,0 +1,178 @@
+/*
+ * ieee-paper.css
+ * A two-column, IEEE-conference-style paper layout. Plain CSS, no dependencies.
+ *
+ * Reuse on another site:
+ *   1. Copy this file.
+ *   2. Put the page inside <body class="ieee"> and wrap it in <article class="paper">.
+ *   3. Override the custom properties below to retheme (fonts, link color, figure fills).
+ *
+ * Every selector is scoped under .paper through :where(), which adds no specificity,
+ * so the file cannot leak into the host site and the host can still override any rule.
+ *
+ * Building blocks, in the order they appear below:
+ *   .titleblock          centered title, authors, affiliations
+ *   .abstract            bold abstract and index terms
+ *   h2 / h3              section and subsection headings
+ *   figure(.wide)        figures; .wide spans both columns; .pair puts two side by side
+ *   .tbl(.wide)          tables with a .cap title; .num right-aligns numbers
+ *   .eq                  equation with a number; .frac and .sigma for typeset math
+ *   ol.num               "1)" style lists
+ *   .refs                numbered reference list
+ *   svg classes          .b .proc .store .band .ln .arr .life .pill .node .t .s .h .l
+ */
+
+:root {
+  --ieee-font: "Times New Roman", Times, "Liberation Serif", "Nimbus Roman", serif;
+  --ieee-mono: "Courier New", Courier, ui-monospace, Menlo, monospace;
+  --ieee-sans: Arial, Helvetica, "Liberation Sans", sans-serif;
+  --ieee-ink: #000;
+  --ieee-bg: #fff;
+  --ieee-link: #1a3c8c;
+  --ieee-fill-process: #efefef;
+  --ieee-fill-store: #d4d4d4;
+  --ieee-stroke-soft: #777;
+  --ieee-text-soft: #222;
+  --ieee-max-width: 900px;
+}
+
+/* ---------- Page ---------- */
+
+body.ieee {
+  margin: 0;
+  color: var(--ieee-ink);
+  background: var(--ieee-bg);
+  font: 15px/1.38 var(--ieee-font);
+}
+
+:where(.paper), :where(.paper) * { box-sizing: border-box; }
+
+.paper {
+  max-width: var(--ieee-max-width);
+  margin: 0 auto;
+  padding: 44px 40px 64px;
+  columns: 2;
+  column-gap: 30px;
+}
+
+:where(.paper) a { color: var(--ieee-link); text-decoration: none; }
+:where(.paper) a:hover { text-decoration: underline; }
+:where(.paper) a:focus-visible { outline: 2px solid var(--ieee-link); outline-offset: 2px; }
+:where(.paper) code, :where(.paper) pre { font-family: var(--ieee-mono); }
+:where(.paper) code { font-size: .88em; }
+
+/* ---------- Title block ---------- */
+
+:where(.paper) .titleblock { column-span: all; text-align: center; margin-bottom: 22px; }
+:where(.paper) .titleblock p { text-align: center; }
+:where(.paper) .titleblock h1 { font-size: 2.15rem; font-weight: normal; line-height: 1.15; margin: 0 0 18px; }
+:where(.paper) .titleblock .author { font-size: 1.15rem; margin: 0; }
+:where(.paper) .titleblock .aff,
+:where(.paper) .titleblock .src { font-style: italic; font-size: .95rem; margin: 2px 0 0; }
+:where(.paper) .titleblock .src { font-style: normal; font-family: var(--ieee-mono); font-size: .82rem; margin-top: 6px; }
+
+/* ---------- Text ---------- */
+
+:where(.paper) p { margin: 0 0 .6em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+:where(.paper) .abstract p { font-weight: bold; font-size: .93rem; line-height: 1.32; }
+:where(.paper) .abstract i { font-weight: bold; }
+:where(.paper) h2 { font-size: 1.02rem; font-weight: normal; font-variant: small-caps; text-align: center; margin: 1.15em 0 .5em; letter-spacing: .02em; break-after: avoid; }
+:where(.paper) h3 { font-size: 1rem; font-weight: normal; font-style: italic; margin: .9em 0 .3em; break-after: avoid; }
+:where(.paper) sub, :where(.paper) sup { line-height: 0; }
+
+/* ---------- Figures ---------- */
+
+:where(.paper) figure, :where(.paper) .tbl, :where(.paper) pre, :where(.paper) .eq { break-inside: avoid; }
+:where(.paper) figure { margin: .8em 0; }
+:where(.paper) figure.wide, :where(.paper) .tbl.wide { column-span: all; }
+:where(.paper) figure svg { display: block; width: 100%; height: auto; }
+:where(.paper) figure.small svg { max-width: 300px; margin: 0 auto; }
+:where(.paper) figure.wide .scroll { overflow-x: auto; }
+:where(.paper) figure.wide svg { min-width: 640px; }
+:where(.paper) figure img { display: block; width: 100%; height: auto; border: 1px solid var(--ieee-ink); }
+:where(.paper) figcaption { font-size: .82rem; line-height: 1.28; margin-top: 5px; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+:where(.paper) figure.wide figcaption { text-align: center; }
+:where(.paper) figure.wide .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+:where(.paper) .pair figure { margin: 0; }
+:where(.paper) .pair figcaption { text-align: center; }
+
+/* ---------- Tables ---------- */
+
+:where(.paper) .tbl { margin: .8em 0; }
+:where(.paper) .tbl .cap { text-align: center; font-size: .82rem; font-variant: small-caps; margin: 0; }
+:where(.paper) .tbl .cap.t { margin-bottom: 4px; }
+:where(.paper) table { border-collapse: collapse; width: 100%; font-size: .86rem; line-height: 1.25; border-top: 1.5px solid var(--ieee-ink); border-bottom: 1.5px solid var(--ieee-ink); }
+:where(.paper) th, :where(.paper) td { text-align: left; padding: 3px 6px; vertical-align: top; }
+:where(.paper) thead th { font-weight: normal; font-style: italic; border-bottom: 1px solid var(--ieee-ink); padding-top: 4px; }
+:where(.paper) td.num, :where(.paper) th.num { text-align: right; font-variant-numeric: tabular-nums; }
+:where(.paper) .tbl.wide td:first-child, :where(.paper) .tbl.wide th:first-child { white-space: nowrap; }
+
+/* ---------- Equations ---------- */
+
+:where(.paper) .eq { display: grid; grid-template-columns: 1fr auto; align-items: center; margin: .5em 0 .7em; gap: 8px; }
+:where(.paper) .eq .m { text-align: center; font-size: 1rem; overflow-x: auto; padding: 2px 0; }
+:where(.paper) .eq .n { font-size: 1rem; }
+:where(.paper) .m i { font-family: var(--ieee-font); }
+:where(.paper) .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; font-size: .95em; }
+:where(.paper) .frac > span:first-child { border-bottom: 1px solid var(--ieee-ink); padding: 0 .2em .05em; }
+:where(.paper) .frac > span:last-child { padding: .05em .2em 0; }
+:where(.paper) .sigma { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05; margin: 0 .1em; }
+:where(.paper) .sigma .big { font-size: 1.5em; }
+:where(.paper) .sigma small { font-size: .72em; }
+
+/* ---------- Code and lists ---------- */
+
+:where(.paper) pre { font-size: .8rem; line-height: 1.3; margin: .5em 0 .8em; padding: 5px 8px; border-top: 1px solid var(--ieee-ink); border-bottom: 1px solid var(--ieee-ink); overflow-x: auto; white-space: pre; }
+:where(.paper) pre code { font-size: inherit; }
+:where(.paper) ol.num { list-style: none; counter-reset: li; padding: 0; margin: 0 0 .6em; }
+:where(.paper) ol.num li { counter-increment: li; padding-left: 1.7em; text-indent: -1.7em; margin: 0 0 .2em; text-align: justify; }
+:where(.paper) ol.num li::before { content: counter(li) ")"; display: inline-block; width: 1.7em; text-indent: 0; font-size: .95em; }
+
+/* ---------- References ---------- */
+
+:where(.paper) section.refs { column-span: none; }
+:where(.paper) .refs h2 { margin-top: 1.4em; }
+:where(.paper) .refs ol { list-style: none; padding: 0; margin: 0; font-size: .82rem; line-height: 1.28; }
+:where(.paper) .refs li { padding-left: 2.2em; text-indent: -2.2em; margin: 0 0 .3em; text-align: justify; }
+:where(.paper) .refs li .k { display: inline-block; width: 2.2em; text-indent: 0; }
+
+/* ---------- Inline SVG diagrams (grayscale, to match print) ---------- */
+
+:where(.paper) svg text { font-family: var(--ieee-sans); fill: var(--ieee-ink); }
+:where(.paper) svg .mono { font-family: var(--ieee-mono); }
+:where(.paper) svg .t { font-size: 15px; font-weight: 700; }
+:where(.paper) svg .s { font-size: 12px; fill: var(--ieee-text-soft); }
+:where(.paper) svg .h { font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+:where(.paper) svg .l { font-size: 12px; fill: var(--ieee-text-soft); }
+:where(.paper) svg.arch .t { font-size: 16px; }
+:where(.paper) svg.arch .s, :where(.paper) svg.arch .l, :where(.paper) svg.arch .h { font-size: 14px; }
+:where(.paper) svg .b { fill: var(--ieee-bg); stroke: var(--ieee-ink); stroke-width: 1.3; }
+:where(.paper) svg .proc { fill: var(--ieee-fill-process); stroke: var(--ieee-ink); stroke-width: 1.3; }
+:where(.paper) svg .store { fill: var(--ieee-fill-store); stroke: var(--ieee-ink); stroke-width: 1.3; }
+:where(.paper) svg .band { fill: none; stroke: var(--ieee-stroke-soft); stroke-dasharray: 5 5; }
+:where(.paper) svg .ln { stroke: var(--ieee-ink); stroke-width: 1.3; fill: none; }
+:where(.paper) svg .ln.dash { stroke-dasharray: 6 5; }
+:where(.paper) svg .arr { fill: var(--ieee-ink); }
+:where(.paper) svg .life { stroke: #888; stroke-width: 1.2; stroke-dasharray: 4 5; }
+:where(.paper) svg .pill { fill: var(--ieee-bg); }
+:where(.paper) svg .node { fill: var(--ieee-fill-process); stroke: var(--ieee-ink); stroke-width: 1.8; }
+
+/* ---------- Small screens: one column ---------- */
+
+@media (max-width: 820px) {
+  .paper { columns: 1; padding: 28px 18px 48px; }
+  :where(.paper) .titleblock h1 { font-size: 1.6rem; }
+  :where(.paper) figure.wide .pair { grid-template-columns: 1fr; }
+  :where(.paper) .tbl.wide { overflow-x: auto; }
+  :where(.paper) .tbl.wide table { min-width: 560px; }
+  :where(.paper) p, :where(.paper) figcaption, :where(.paper) ol.num li, :where(.paper) .refs li { text-align: left; }
+}
+
+/* ---------- Print: US Letter ---------- */
+
+@media print {
+  @page { size: letter; margin: .6in; }
+  body.ieee { font-size: 10pt; }
+  .paper { max-width: none; padding: 0; column-gap: .25in; }
+  :where(.paper) a { color: var(--ieee-ink); }
+}

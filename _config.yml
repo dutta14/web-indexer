@@ -1,0 +1,15 @@
+title: web-indexer
+url: https://anindya.dev
+baseurl: /web-indexer
+
+# The Java, Python and PHP sources are not part of the page.
+exclude:
+  - demo
+  - link-extractor
+  - page-rank
+  - tika-parser
+  - website
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

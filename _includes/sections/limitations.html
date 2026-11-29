@@ -1,0 +1,8 @@
+<section id="limitations">
+  <h2>VII. Limitations and Future Work</h2>
+  <p>The biggest gap is that the two rankings are never combined. A score such as the BM25 value times a damped function of the PageRank would require a page to be on topic and well linked to win. Right now the toggle makes the user pick one.</p>
+  <p>Snippets are the next fix. Re-reading and re-parsing ten HTML files on every query is why the PHP memory limit is set to 2 GB, and Solr's highlighter can do the same job straight from the index.</p>
+  <p>Pages without links get no rank at all. The graph is built from edges, so a page that neither links to nor is linked from anything else in the corpus never enters it. In the demo corpus that is 8 of 260 pages.</p>
+  <p>The spell corrector has no context. It fixes each word alone, using frequencies from one corpus, so a rare word can be &ldquo;corrected&rdquo; into a common one, and &ldquo;from&rdquo; versus &ldquo;form&rdquo; cannot be told apart by the words around them.</p>
+  <p>The 2018 code also has Windows paths hard-coded and expects a corpus that is not in the repository, which is why the <code>demo/</code> folder exists. It lets the whole pipeline run again.</p>
+</section>

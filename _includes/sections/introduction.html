@@ -1,0 +1,6 @@
+<section id="introduction">
+  <h2>I. Introduction</h2>
+  <p>The assignment for CSCI 572 was to build a working search engine over a crawled news corpus. A search engine has to answer two questions: which pages match the query, and which of them should come first. This project orders matches in two ways, by text relevance from Lucene and by link authority from PageRank [1], [2], and lets the user pick one with a toggle in the search box.</p>
+  <p>The system runs in two halves. Anything that can be computed once is computed ahead of time: the link graph, the PageRank scores, the spell-check dictionary and the Solr index. Anything that depends on the query waits until request time: spell correction, retrieval, snippets and autocomplete. Each offline step writes a plain text file and the next step reads it, so the output of any layer can be opened, checked, rerun or swapped out.</p>
+  <p>The corpus used in the original course is not in the repository. The results below come from a demo corpus of 260 Wikipedia articles instead (Section VI). The rest of this report is organized as follows. Section II gives the architecture, Section III the four components, Section IV the path of a single query, Section V the algorithms, Section VI the results, Section VII the limitations, and Section VIII how to run the demo.</p>
+</section>

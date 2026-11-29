@@ -1,0 +1,27 @@
+<section id="query">
+  <h2>IV. Query Processing</h2>
+  <p>Fig. 2 follows one request from the browser to the results. Steps 2 and 3 happen before retrieval, so the engine searches for the corrected words while still offering the original spelling.</p>
+
+  <figure class="wide" id="fig2">
+    <div class="scroll">
+      {% include figures/fig2-sequence.svg %}
+    </div>
+    <figcaption>Fig. 2. Sequence of one search request. Solid arrows are calls and dashed arrows are returns.</figcaption>
+  </figure>
+
+  <h3>A. Spell Correction in the Interface</h3>
+  <p>When the corrected query differs from what the user typed, the page shows &ldquo;Including results for&rdquo; the corrected query, with a &ldquo;Search only for&rdquo; link back to the original. That link sends the request again with <code>force=true</code>, which skips correction.</p>
+
+  <h3>B. Autocomplete</h3>
+  <p><code>suggest.php</code> splits the box on spaces. The earlier words are spell-corrected and returned as a prefix. The last word goes to Solr's <code>/suggest</code> handler, and the browser joins the two, so the suggestions cover the whole phrase.</p>
+
+  <h3>C. Snippet Generation</h3>
+  <p>Solr returns only metadata, so <code>search.php</code> opens each hit's HTML and builds the text under the title itself. It tries four things in order and takes the first that works:</p>
+  <ol class="num">
+    <li>the exact query phrase, found in one block of the page;</li>
+    <li>a sentence containing every query word, trimmed to about 160 characters around them;</li>
+    <li>the first sentence containing any query word;</li>
+    <li>nothing found, so the text <code>N/A</code>.</li>
+  </ol>
+  <p>The query words are then wrapped in <code>&lt;b&gt;</code> tags.</p>
+</section>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+{%- if page.authors %}
+<meta name="author" content="{{ page.authors | join: ', ' | escape }}">
+{%- endif %}
+<link rel="icon" href="data:,">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.og_description | default: page.description | escape }}">
+{%- if page.og_image %}
+<meta property="og:image" content="{{ page.og_image | absolute_url }}">
+{%- endif %}
+<link rel="stylesheet" href="{{ '/assets/ieee-paper.css' | relative_url }}">
+</head>
+<body class="ieee">
+<article class="paper" id="top">
+
+<header class="titleblock">
+  <h1>{{ page.title | escape }}</h1>
+  {%- for author in page.authors %}
+  <p class="author">{{ author | escape }}</p>
+  {%- endfor %}
+  {%- for line in page.affiliations %}
+  <p class="aff">{{ line | escape }}</p>
+  {%- endfor %}
+  {%- if page.source_url %}
+  <p class="src"><a href="{{ page.source_url }}">{{ page.source_label | default: page.source_url }}</a></p>
+  {%- endif %}
+</header>
+
+{%- if page.abstract %}
+<section class="abstract" aria-label="Abstract">
+  <p><i>Abstract</i>&mdash;{{ page.abstract | strip }}</p>
+  {%- if page.keywords %}
+  <p class="keys"><i>Index Terms</i>&mdash;{{ page.keywords | join: ', ' }}.</p>
+  {%- endif %}
+</section>
+{%- endif %}
+
+<main id="main">
+{{ content }}
+</main>
+
+</article>
+</body>
+</html>

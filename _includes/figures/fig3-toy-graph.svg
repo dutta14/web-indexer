@@ -1,0 +1,15 @@
+<svg viewBox="0 0 440 280" role="img" aria-labelledby="toy-t toy-d">
+  <title id="toy-t">Four-page example graph</title>
+  <desc id="toy-d">Page A links to B and C. B links to C. C links to A. D links to C. C ends with the highest PageRank, then A, then B, and D has the lowest.</desc>
+  <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arr"/></marker></defs>
+  <path class="ln" marker-end="url(#a3)" d="M128,64 H292"/>
+  <path class="ln" marker-end="url(#a3)" d="M100,92 Q96,170 160,196"/>
+  <path class="ln" marker-end="url(#a3)" d="M168,208 Q130,150 128,100"/>
+  <path class="ln" marker-end="url(#a3)" d="M306,92 Q280,160 226,196"/>
+  <path class="ln" marker-end="url(#a3)" d="M396,222 Q310,236 232,226"/>
+  <circle class="node" cx="100" cy="64" r="30"/><text class="t" x="100" y="70" text-anchor="middle">A</text>
+  <circle class="node" cx="320" cy="64" r="30"/><text class="t" x="320" y="70" text-anchor="middle">B</text>
+  <circle class="node" cx="200" cy="216" r="30"/><text class="t" x="200" y="222" text-anchor="middle">C</text>
+  <circle class="node" cx="410" cy="222" r="22"/><text class="t" x="410" y="228" text-anchor="middle">D</text>
+  <text class="l" x="10" y="270" style="font-size:14px">Edges: A→B, A→C, B→C, C→A, D→C</text>
+</svg>

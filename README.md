@@ -2,6 +2,8 @@
 
 A small search engine built end to end: crawl pages, extract the link graph, compute PageRank, index the text in Solr, and serve a search UI with spell correction and autocomplete. Built for USC CS 572 (Information Retrieval) in 2018.
 
+A fuller write-up, with the architecture, query flow and ranking algorithms, is at [anindya.dev/web-indexer](https://anindya.dev/web-indexer/).
+
 You can switch between two rankings for the same query. **Lucene** ranks by text relevance; **PageRank** ranks by how linked-to a page is.
 
 ## Screenshots

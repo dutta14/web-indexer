@@ -1,0 +1,75 @@
+<svg class="arch" viewBox="0 0 1230 390" role="img" aria-labelledby="arch-t arch-d">
+  <title id="arch-t">System architecture</title>
+  <desc id="arch-d">Crawled HTML feeds the link extractor, then PageRank, which writes scores into the Solr index. The HTML is also indexed directly into Solr. The Tika parser turns the HTML into a word list that feeds the spell corrector. The browser calls search.php and suggest.php, which read from Solr and use the spell corrector.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arr"/></marker>
+  </defs>
+
+  <rect class="band" x="170" y="40" width="400" height="320" rx="14"/>
+  <rect class="band" x="820" y="40" width="400" height="320" rx="14"/>
+  <text class="h" x="190" y="30">BUILD (OFFLINE)</text>
+  <text class="h" x="640" y="30">INDEX</text>
+  <text class="h" x="840" y="30">SERVE (ONLINE)</text>
+
+  <rect class="b" x="20" y="60" width="110" height="280" rx="4"/>
+  <text class="t" x="75" y="190" text-anchor="middle">Crawled</text>
+  <text class="t" x="75" y="209" text-anchor="middle">HTML</text>
+  <text class="s" x="75" y="232" text-anchor="middle">+ URL ↔ file</text>
+  <text class="s" x="75" y="249" text-anchor="middle">map (CSV)</text>
+
+  <rect class="proc" x="190" y="60" width="140" height="70" rx="4"/>
+  <text class="t" x="260" y="89" text-anchor="middle" style="font-size:15px">link-extractor</text>
+  <text class="s" x="260" y="108" text-anchor="middle">Java · jsoup</text>
+  <rect class="proc" x="400" y="60" width="140" height="70" rx="4"/>
+  <text class="t" x="470" y="89" text-anchor="middle">page-rank</text>
+  <text class="s" x="470" y="108" text-anchor="middle">Python · NetworkX</text>
+  <rect class="proc" x="190" y="270" width="140" height="70" rx="4"/>
+  <text class="t" x="260" y="299" text-anchor="middle">tika-parser</text>
+  <text class="s" x="260" y="318" text-anchor="middle">Java · Apache Tika</text>
+  <rect class="store" x="400" y="270" width="140" height="70" rx="4"/>
+  <text class="t" x="470" y="299" text-anchor="middle">big.txt</text>
+  <text class="s" x="470" y="318" text-anchor="middle">plain text corpus</text>
+
+  <rect class="store" x="610" y="50" width="160" height="100" rx="4"/>
+  <text class="t" x="690" y="88" text-anchor="middle">Solr core</text>
+  <text class="s" x="690" y="107" text-anchor="middle">title · description</text>
+  <text class="s" x="690" y="124" text-anchor="middle">text · pageRank</text>
+
+  <rect class="proc" x="840" y="60" width="150" height="70" rx="4"/>
+  <text class="t mono" x="915" y="89" text-anchor="middle" style="font-size:14px">search.php</text>
+  <text class="s" x="915" y="108" text-anchor="middle">retrieve · snippets</text>
+  <rect class="proc" x="840" y="160" width="150" height="70" rx="4"/>
+  <text class="t mono" x="915" y="189" text-anchor="middle" style="font-size:14px">suggest.php</text>
+  <text class="s" x="915" y="208" text-anchor="middle">autocomplete</text>
+  <rect class="proc" x="840" y="270" width="150" height="70" rx="4"/>
+  <text class="t mono" x="915" y="299" text-anchor="middle" style="font-size:12.5px">SpellCorrector.php</text>
+  <text class="s" x="915" y="318" text-anchor="middle">edit distance</text>
+
+  <rect class="b" x="1060" y="60" width="140" height="170" rx="4"/>
+  <text class="t" x="1130" y="130" text-anchor="middle">Browser</text>
+  <text class="s" x="1130" y="150" text-anchor="middle">AngularJS</text>
+  <text class="s" x="1130" y="167" text-anchor="middle">search box</text>
+  <text class="s" x="1130" y="184" text-anchor="middle">Lucene | PageRank</text>
+
+  <path class="ln" marker-end="url(#a)" d="M130,95 H190"/>
+  <path class="ln" marker-end="url(#a)" d="M130,305 H190"/>
+  <path class="ln" marker-end="url(#a)" d="M330,95 H400"/>
+  <text class="l" x="365" y="85" text-anchor="middle">edges</text>
+  <path class="ln" marker-end="url(#a)" d="M540,95 H610"/>
+  <text class="l" x="575" y="85" text-anchor="middle">ranks</text>
+  <path class="ln" marker-end="url(#a)" d="M330,305 H400"/>
+  <path class="ln" marker-end="url(#a)" d="M540,305 H840"/>
+  <rect class="pill" x="660" y="290" width="60" height="20"/>
+  <text class="l" x="690" y="305" text-anchor="middle">words</text>
+
+  <path class="ln dash" marker-end="url(#a)" d="M130,200 H690 V150"/>
+  <rect class="pill" x="275" y="185" width="210" height="20"/>
+  <text class="l" x="380" y="200" text-anchor="middle">index text and metadata</text>
+
+  <path class="ln" marker-start="url(#a)" marker-end="url(#a)" d="M770,95 H840"/>
+  <path class="ln" marker-start="url(#a)" marker-end="url(#a)" d="M770,135 H805 V195 H840"/>
+  <path class="ln" marker-end="url(#a)" d="M915,270 V230"/>
+  <text class="l" x="925" y="255">also used by search.php</text>
+  <path class="ln" marker-start="url(#a)" marker-end="url(#a)" d="M990,95 H1060"/>
+  <path class="ln" marker-start="url(#a)" marker-end="url(#a)" d="M990,195 H1060"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg viewBox="0 0 960 470" role="img" aria-labelledby="seq-t seq-d">
+  <title id="seq-t">Search request sequence</title>
+  <desc id="seq-d">The browser sends the query to search.php. search.php asks SpellCorrector to fix each word, queries Solr in either Lucene or PageRank mode, reads each hit's HTML file to build a snippet, and returns JSON to the browser.</desc>
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arr"/></marker></defs>
+
+  <g>
+    <rect class="proc" x="40" y="10" width="140" height="40" rx="4"/><text class="t" x="110" y="35" text-anchor="middle">Browser</text>
+    <rect class="proc" x="240" y="10" width="140" height="40" rx="4"/><text class="t mono" x="310" y="35" text-anchor="middle" style="font-size:14px">search.php</text>
+    <rect class="proc" x="440" y="10" width="160" height="40" rx="4"/><text class="t mono" x="520" y="35" text-anchor="middle" style="font-size:12px">SpellCorrector</text>
+    <rect class="store" x="660" y="10" width="120" height="40" rx="4"/><text class="t" x="720" y="35" text-anchor="middle">Solr</text>
+    <rect class="b" x="820" y="10" width="110" height="40" rx="4"/><text class="t" x="875" y="35" text-anchor="middle">Page files</text>
+  </g>
+  <g>
+    <path class="life" d="M110,50 V460"/><path class="life" d="M310,50 V460"/><path class="life" d="M520,50 V460"/>
+    <path class="life" d="M720,50 V460"/><path class="life" d="M875,50 V460"/>
+  </g>
+
+  <path class="ln" marker-end="url(#a2)" d="M110,90 H310"/>
+  <text class="l" x="120" y="82">1  GET q, algo</text>
+
+  <path class="ln" marker-end="url(#a2)" d="M310,140 H520"/>
+  <text class="l" x="320" y="132">2  correct(word) for each word</text>
+  <path class="ln dash" marker-end="url(#a2)" d="M520,180 H310"/>
+  <text class="l" x="330" y="172">3  corrected query</text>
+
+  <path class="ln" marker-end="url(#a2)" d="M310,235 H720"/>
+  <text class="l" x="320" y="227">4  search(query); PageRank mode adds sort=pageRankFile desc</text>
+  <path class="ln dash" marker-end="url(#a2)" d="M720,285 H310"/>
+  <text class="l" x="330" y="277">5  top 10 hits: id, title, url, description</text>
+
+  <path class="ln" marker-end="url(#a2)" d="M310,330 H875"/>
+  <text class="l" x="320" y="322">6  read each hit and build a snippet</text>
+  <path class="ln dash" marker-end="url(#a2)" d="M875,370 H310"/>
+  <text class="l" x="540" y="362">HTML</text>
+
+  <path class="ln dash" marker-end="url(#a2)" d="M310,430 H110"/>
+  <text class="l" x="120" y="422">7  JSON: results, total, suggested</text>
+</svg>

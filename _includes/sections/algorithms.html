@@ -1,0 +1,77 @@
+<section id="algorithms">
+  <h2>V. Algorithms</h2>
+  <p>The search box has a toggle with two options. Both match pages the same way and differ in how they order the matches.</p>
+
+  <h3>A. Lucene Text Relevance</h3>
+  <p>Solr is built on Apache Lucene [7]. In Lucene mode the query is split into tokens, lowercased and matched against the indexed text, and each matching page gets a relevance score from Solr's default similarity. That is BM25 [3], [4] in Solr 6 and later; earlier versions used classic TF-IDF. The original 2018 schema is not in the repository, so I am assuming the default. For a query <i>q</i> and a page <i>d</i>,</p>
+  <div class="eq">
+    <div class="m" role="math" aria-label="BM25 score formula">
+      score(<i>q</i>, <i>d</i>) = <span class="sigma"><span class="big">&Sigma;</span><small><i>t</i>&nbsp;&isin;&nbsp;<i>q</i></small></span> IDF(<i>t</i>) &middot; <span class="frac"><span><i>tf</i> &middot; (<i>k</i><sub>1</sub> + 1)</span><span><i>tf</i> + <i>K</i></span></span>
+    </div>
+    <div class="n">(1)</div>
+  </div>
+  <p>where <i>K</i> = <i>k</i><sub>1</sub>(1 &minus; <i>b</i> + <i>b</i> &middot; |<i>d</i>| / avgdl), |<i>d</i>| is the length of the page and avgdl is the average page length.</p>
+  <p>Three things follow from (1). Rare words count for more: IDF is high for a term in a few pages and close to zero for a term in nearly all of them, so in a query like &ldquo;search engine&rdquo; the word that is rarer in the corpus does more of the work. Repetition helps, but less each time, because <i>tf</i> saturates at a rate set by <i>k</i><sub>1</sub> (1.2 by default); a page that says &ldquo;internet&rdquo; fifty times does not score five times higher than one that says it ten times. Finally, length is normalized, so the same match counts for more in a short page than in a long one, and <i>b</i> (0.75 by default) sets how much. Lucene mode looks only at the words. It has no information about which pages link to which.</p>
+
+  <h3>B. PageRank</h3>
+  <p>PageRank [1], [2] scores a page by who links to it, and a link from an important page counts for more. The usual picture is a random surfer who keeps clicking links and, every so often, with probability 1 &minus; <i>d</i>, jumps to a random page. A page's rank is the share of time the surfer spends there:</p>
+  <div class="eq">
+    <div class="m" role="math" aria-label="PageRank formula">
+      PR(<i>p</i>) = <span class="frac"><span>1 &minus; <i>d</i></span><span><i>N</i></span></span> + <i>d</i> <span class="sigma"><span class="big">&Sigma;</span><small><i>q</i>&nbsp;&rarr;&nbsp;<i>p</i></small></span> <span class="frac"><span>PR(<i>q</i>)</span><span><i>L</i>(<i>q</i>)</span></span>
+    </div>
+    <div class="n">(2)</div>
+  </div>
+  <p>where <i>N</i> is the number of pages, <i>L</i>(<i>q</i>) is the number of links leaving page <i>q</i>, and <i>d</i> is the damping factor, 0.85. Each score depends on the others, so NetworkX solves (2) by power iteration: start every page at 1/<i>N</i>, apply the formula, and repeat until the scores stop changing. Pages with no outgoing links (&ldquo;dangling&rdquo; pages) split their score evenly across all pages, so no rank leaks out.</p>
+
+  <h3>C. Worked Example</h3>
+  <p>Fig. 3 shows a graph of four pages, and Table II shows the scores that equation (2) gives for it.</p>
+  <figure class="small" id="fig3">
+    {% include figures/fig3-toy-graph.svg %}
+    <figcaption>Fig. 3. A four-page example graph.</figcaption>
+  </figure>
+
+  <div class="tbl" id="tab2">
+    <p class="cap">Table II</p>
+    <p class="cap t">PageRank for the graph in Fig. 3</p>
+    <table>
+      <thead><tr><th>Page</th><th>In-links</th><th class="num">PageRank</th></tr></thead>
+      <tbody>
+        <tr><td>C</td><td>3 (A, B, D)</td><td class="num">0.394</td></tr>
+        <tr><td>A</td><td>1 (C)</td><td class="num">0.373</td></tr>
+        <tr><td>B</td><td>1 (A)</td><td class="num">0.196</td></tr>
+        <tr><td>D</td><td>0</td><td class="num">0.038</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A has a single in-link and still ranks second, because the link comes from C, the highest-ranked page. D has no in-links at all, so it only gets its share of the random jump.</p>
+
+  <h3>D. Behavior on the Demo Corpus</h3>
+  <p>The same thing happens at scale. In Table III the order does not follow the in-link counts: <i>Artificial intelligence</i> has about a quarter of the in-links of <i>Search engine</i> and almost the same score, because the pages that link to it are themselves well linked.</p>
+  <div class="tbl" id="tab3">
+    <p class="cap">Table III</p>
+    <p class="cap t">Top five pages by PageRank, demo corpus</p>
+    <table>
+      <thead><tr><th>Page</th><th class="num">In-links</th><th class="num">PageRank</th></tr></thead>
+      <tbody>
+        <tr><td>Search engine</td><td class="num">102</td><td class="num">0.0370</td></tr>
+        <tr><td>Artificial intelligence</td><td class="num">25</td><td class="num">0.0359</td></tr>
+        <tr><td>Web browser</td><td class="num">41</td><td class="num">0.0355</td></tr>
+        <tr><td>World Wide Web</td><td class="num">53</td><td class="num">0.0327</td></tr>
+        <tr><td>Internet</td><td class="num">39</td><td class="num">0.0279</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>E. How PageRank Mode Orders Results</h3>
+  <p>Solr finds every page that matches the query, and PageRank mode then sorts those matches by <code>pageRankFile</code> and nothing else. Text relevance only decides which pages make the list. A query like &ldquo;machine learning&rdquo; can therefore put a very general page above one that is actually about machine learning. Lucene mode goes the other way and uses only the text. The two modes sit at opposite ends, with a blend somewhere in between (Section VII).</p>
+
+  <h3>F. Spell Correction</h3>
+  <p><code>SpellCorrector.php</code> follows Norvig's approach [5]. For each query word it builds every string one edit away (deletes, transposes, substitutes and inserts), which comes to 54<i>n</i> + 25 candidates for a word of <i>n</i> letters, and keeps those found in the dictionary built from <code>big.txt</code>. It prefers, in order:</p>
+  <ol class="num">
+    <li>the word itself, if it is in the dictionary;</li>
+    <li>known words one edit away;</li>
+    <li>known words two edits away;</li>
+    <li>otherwise, the word unchanged.</li>
+  </ol>
+  <p>Within the same distance, the word that appears most often in the corpus wins. That is how &ldquo;serch&rdquo; becomes &ldquo;search&rdquo; and &ldquo;engin&rdquo; becomes &ldquo;engine&rdquo;.</p>
+</section>

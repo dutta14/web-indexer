@@ -1,0 +1,11 @@
+<section id="architecture">
+  <h2>II. System Architecture</h2>
+  <p>Fig. 1 shows the system. The build side takes crawled HTML pages and a CSV file that maps each file name to the URL it came from, and produces two stores. The Solr core holds each page's title, description, body text and PageRank score, and both ranking modes and autocomplete read from it. The second store is <code>big.txt</code>, the plain text of every page, which the spell corrector uses to count word frequencies. The serve side is a PHP application that reads from both stores.</p>
+
+  <figure class="wide" id="fig1">
+    <div class="scroll">
+      {% include figures/fig1-architecture.svg %}
+    </div>
+    <figcaption>Fig. 1. System architecture. The dashed line shows page text and metadata going into Solr directly. Solid arrows show files produced by one stage and read by the next.</figcaption>
+  </figure>
+</section>
