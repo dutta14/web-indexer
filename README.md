@@ -1,37 +1,56 @@
 # web-indexer
 
-The web indexer project is an USC CS 572 project. The purpose of this project is to create a search engine.
+A small search engine built end to end: crawl pages, extract the link graph, compute PageRank, index the text in Solr, and serve a search UI with spell correction and autocomplete. Built for USC CS 572 (Information Retrieval) in 2018.
 
-This project has four parts.
+You can switch between two rankings for the same query. **Lucene** ranks by text relevance; **PageRank** ranks by how linked-to a page is.
 
-## link-extractor
+## Screenshots
 
-The **link extractor** is a Java project that crawls through all the web pages and creates a list of edges, where the two vertices of the edge correspond to the current page and the page being pointed at by a hyperlink. 
+The demo below runs on a corpus of 260 Wikipedia articles about search, the web and computing.
 
-Therefore, a page with `n` links contributes `n` edges to the edge-list.
+**Autocomplete** suggests titles as you type.
 
-The web pages are parsed using [JSoup](https://jsoup.org/).
+![Autocomplete suggestions for "page"](docs/screenshots/02-autocomplete.png)
 
-## page-rank
+**Lucene ranking** for "search engine": best text match first.
 
-The **page rank** is a Python script that uses the output edge-list of the *link extractor* to assign a page rank to each of these pages using [NetworkX](https://networkx.github.io/) library.
+![Lucene results for "search engine"](docs/screenshots/03-lucene.png)
 
-The output is a list of pages with their page ranks.
+**PageRank ranking** for the same query: the most linked-to pages float up, so *Artificial intelligence* and *Web browser* outrank closer text matches.
 
-## tika-parser
+![PageRank results for "search engine"](docs/screenshots/04-pagerank.png)
 
-The **Tika parser** module uses the Apache [Tika](https://tika.apache.org/1.1/parser.html) parser, and parses all the HTML files to create a text file that serves as a dictionary. This will be used by the spell checker in the search engine in the next stage.
+**Spell correction**: "serch engin" is corrected to "search engine", with a link to search the original.
 
-It outputs a text file to be used by the `SpellCorrector.php` script.
+![Spell-corrected results for "serch engin"](docs/screenshots/05-spellcheck.png)
 
-## website
+## How it works
 
-The website is created using PHP and AngularJS.
+| Part | Stack | Job |
+| --- | --- | --- |
+| `link-extractor` | Java, [jsoup](https://jsoup.org/) | Turns crawled HTML into an edge list: one edge per hyperlink |
+| `page-rank` | Python, [NetworkX](https://networkx.github.io/) | Scores every page from the edge list |
+| `tika-parser` | Java, [Apache Tika](https://tika.apache.org/) | Extracts text from all pages to build the spell-check dictionary |
+| `website` | PHP, AngularJS, Solr | Search, spell correction (`SpellCorrector.php`) and autocomplete over Solr |
 
-### Back-end
-The back-end consists of two components - the search component and suggest component. The search component is responsible for retrieving the top 10 results on clicking search. The suggest component is responsible for suggesting the top 10 possible keywords when the user starts typing the keywords.
+## Run it locally
 
-These results are returned in JSON format.
+Needs Java 17+, Python 3 with `networkx numpy scipy`, PHP 8 and Apache Solr 9+.
 
-### Front-end
-Using AJAX and AngularJS, the results are displayed on the front-end. The user has a choice to select between Lucene and Pagerank, which switches the algorithm used to retrieve the results.
+```sh
+cd demo
+./demo.sh setup   # crawls the corpus, runs the pipeline, indexes into Solr
+./demo.sh start   # serves http://127.0.0.1:8765
+./demo.sh stop
+```
+
+`demo/` runs the original `link-extractor`, `page-rank` and `website` code, with path and PHP 8 fixes applied to a copy under `demo/.work`.
+
+## About the demo data
+
+The original project indexed an NBC News crawl provided by the course, which isn't in this repo. The demo substitutes Wikipedia articles (text is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); each result links to its source article). Other stand-ins, since the 2018 setup no longer runs as-is:
+
+- The spell-check dictionary is generated with a Python script instead of the Tika step.
+- PageRank is stored as a plain Solr field instead of an external file field.
+- A small shim replaces the missing `solr-php-client` library.
+- Solr 10 and PHP 8 replace the 2018 versions.
