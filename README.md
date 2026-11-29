@@ -30,3 +30,7 @@ cd demo
 ```
 
 The demo indexes 260 Wikipedia articles (text is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); each result links to its source) in place of the NBC News crawl the course provided. What else differs from the 2018 setup is listed in the [write-up](https://anindya.dev/web-indexer/).
+
+## License
+
+[MIT](LICENSE). `website/SpellCorrector.php` is by Felipe Ribeiro, also MIT, and keeps its own notice.
